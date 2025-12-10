@@ -1,0 +1,1933 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    background-color: #000;
+    color: #fff;
+    overflow: hidden;
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    background-image: url('../images/diablo-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+#app::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1;
+}
+
+#game-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+/* 屏幕切换 */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 登录界面样式 */
+#login-screen {
+    background: radial-gradient(circle at center, rgba(40, 40, 40, 0.95) 0%, rgba(20, 20, 20, 0.95) 100%);
+}
+
+.login-box {
+    background: rgba(30, 30, 30, 0.95);
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 40px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 100, 0, 0.3);
+}
+
+.login-box h1 {
+    color: #ff6400;
+    font-size: 48px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 100, 0, 0.5);
+    letter-spacing: 3px;
+}
+
+.login-box h2 {
+    color: #888;
+    font-size: 20px;
+    margin-bottom: 40px;
+    font-weight: normal;
+}
+
+/* 表单样式 */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(50, 50, 50, 0.8);
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff6400;
+    box-shadow: 0 0 5px rgba(255, 100, 0, 0.3);
+}
+
+/* 按钮样式 */
+.button-group {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #ff6400 0%, #ff8800 100%);
+    color: #fff;
+}
+
+.btn.primary:hover {
+    background: linear-gradient(135deg, #ff8800 0%, #ff6400 100%);
+}
+
+.btn.secondary {
+    background: rgba(100, 100, 100, 0.8);
+    color: #fff;
+    border: 1px solid #555;
+}
+
+.btn.secondary:hover {
+    background: rgba(120, 120, 120, 0.9);
+}
+
+/* 错误消息 */
+.error-message {
+    margin-top: 15px;
+    color: #ff4444;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* 角色选择界面 */
+#character-select {
+    background: radial-gradient(circle at center, rgba(40, 40, 40, 0.95) 0%, rgba(20, 20, 20, 0.95) 100%);
+}
+
+.character-box {
+    background: rgba(30, 30, 30, 0.95);
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 40px;
+    width: 90%;
+    max-width: 1200px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255, 100, 0, 0.3);
+}
+
+.character-box h2 {
+    color: #ff6400;
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 100, 0, 0.5);
+}
+
+/* 角色网格 */
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+    min-height: 250px;
+}
+
+.character-card {
+    background: rgba(50, 50, 50, 0.8);
+    border: 2px solid #555;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.character-card:hover {
+    border-color: #ff6400;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 100, 0, 0.2);
+}
+
+.character-card .character-name {
+    color: #ff6400;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.character-card .character-level {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.character-card .character-class {
+    color: #888;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* 角色创建界面 */
+#character-create {
+    background: radial-gradient(circle at center, rgba(40, 40, 40, 0.95) 0%, rgba(20, 20, 20, 0.95) 100%);
+    overflow-y: auto;
+}
+
+.create-box {
+    background: rgba(30, 30, 30, 0.95);
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 40px;
+    width: 90%;
+    max-width: 1000px;
+    box-shadow: 0 0 30px rgba(255, 100, 0, 0.3);
+}
+
+.create-box h2 {
+    color: #ff6400;
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255, 100, 0, 0.5);
+}
+
+/* 职业选择 */
+.class-selection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.class-card {
+    background: rgba(50, 50, 50, 0.8);
+    border: 2px solid #555;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.class-card:hover {
+    border-color: #888;
+    transform: translateY(-3px);
+}
+
+.class-card.selected {
+    border-color: #ff6400;
+    background: rgba(100, 40, 0, 0.3);
+    box-shadow: 0 0 20px rgba(255, 100, 0, 0.2);
+}
+
+.class-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    border: 2px solid #444;
+    position: relative;
+}
+
+/* 职业图标（用CSS绘制简单图标） */
+.class-icon.amazon {
+    background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+    position: relative;
+}
+
+.class-icon.amazon::after {
+    content: '⚔';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.class-icon.assassin {
+    background: linear-gradient(135deg, #4B0082 0%, #6A0DAD 100%);
+}
+
+.class-icon.assassin::after {
+    content: '🗡';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.class-icon.barbarian {
+    background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+}
+
+.class-icon.barbarian::after {
+    content: '⚔';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.class-icon.necromancer {
+    background: linear-gradient(135deg, #4B4B4B 0%, #696969 100%);
+}
+
+.class-icon.necromancer::after {
+    content: '💀';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.class-icon.paladin {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.class-icon.paladin::after {
+    content: '⛨';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.class-icon.sorceress {
+    background: linear-gradient(135deg, #00CED1 0%, #4169E1 100%);
+}
+
+.class-icon.sorceress::after {
+    content: '🔮';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.class-icon.druid {
+    background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);
+}
+
+.class-icon.druid::after {
+    content: '🌿';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: #fff;
+}
+
+.class-card h3 {
+    color: #ff6400;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.class-card p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* 加载动画 */
+.loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #333;
+    border-top: 5px solid #ff6400;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    color: #ff6400;
+    font-size: 18px;
+}
+
+/* 游戏主界面 */
+#game-screen {
+    padding: 0;
+    background: transparent;
+}
+
+/* 游戏顶部信息栏 */
+.game-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 2px solid #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 100;
+}
+
+.character-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.char-name {
+    color: #ff6400;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 100, 0, 0.5);
+}
+
+.char-level {
+    color: #888;
+    font-size: 16px;
+}
+
+.char-class {
+    color: #aaa;
+    font-size: 16px;
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+}
+
+/* 左侧菜单栏 */
+.left-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    background: rgba(20, 20, 20, 0.98);
+    border-right: 2px solid #444;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.left-menu.collapsed {
+    transform: translateX(-190px);
+}
+
+/* 菜单收缩按钮 */
+.menu-toggle {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 60px;
+    background: rgba(30, 30, 30, 0.95);
+    border: 2px solid #444;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+    background: rgba(50, 50, 50, 0.95);
+}
+
+.toggle-icon {
+    color: #888;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.left-menu.collapsed .toggle-icon {
+    transform: rotate(180deg);
+}
+
+/* 菜单角色信息 */
+.menu-character-info {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #444;
+    margin-bottom: 20px;
+}
+
+.menu-char-avatar {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 100, 0, 0.2);
+    border: 2px solid #ff6400;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.menu-char-icon {
+    font-size: 24px;
+}
+
+.menu-char-details {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity 0.3s ease, max-width 0.3s ease;
+    white-space: nowrap;
+}
+
+.left-menu.collapsed .menu-char-details {
+    opacity: 0;
+    max-width: 0;
+    pointer-events: none;
+}
+
+.left-menu.collapsed .menu-character-info {
+    justify-content: center;
+    padding: 20px 10px;
+}
+
+.left-menu.collapsed .menu-char-avatar {
+    margin-right: 0;
+}
+
+.menu-char-name {
+    color: #ff6400;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.menu-char-level {
+    color: #888;
+    font-size: 14px;
+}
+
+/* 菜单导航 */
+.menu-nav {
+    flex: 1;
+    padding: 0 10px;
+    overflow-y: auto;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+    background: rgba(255, 100, 0, 0.1);
+}
+
+.menu-item.active {
+    background: rgba(255, 100, 0, 0.2);
+    border: 1px solid rgba(255, 100, 0, 0.3);
+}
+
+.menu-icon {
+    font-size: 24px;
+    margin-right: 15px;
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+}
+
+.menu-text {
+    color: #ccc;
+    font-size: 16px;
+    transition: opacity 0.3s ease, max-width 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.left-menu.collapsed .menu-text {
+    opacity: 0;
+    max-width: 0;
+    pointer-events: none;
+}
+
+.left-menu.collapsed .menu-icon {
+    margin-right: 0;
+}
+
+.left-menu.collapsed .menu-item {
+    justify-content: center;
+    padding: 12px;
+}
+
+/* 菜单底部 */
+.menu-footer {
+    padding: 10px;
+    border-top: 1px solid #444;
+    margin-top: auto;
+}
+
+/* 游戏主容器 */
+.game-container {
+    position: fixed;
+    left: 250px;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 20px;
+    padding-top: 20px;
+    transition: left 0.3s ease;
+    overflow: hidden;
+}
+
+.left-menu.collapsed ~ .game-container {
+    left: 60px;
+}
+
+/* 页面容器 */
+.game-page {
+    display: none;
+    height: 100%;
+}
+
+.game-page.active {
+    display: block;
+}
+
+/* 调整首页布局 */
+#home-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 10px;
+}
+
+/* 角色容器 */
+.character-container {
+    background: rgba(30, 30, 30, 0.95);
+    border: 2px solid #444;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: auto;
+}
+
+/* 角色信息部分 */
+.char-info-section {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #444;
+}
+
+.char-avatar-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.char-avatar-large {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 100, 0, 0.2);
+    border: 3px solid #ff6400;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#char-avatar-icon {
+    font-size: 40px;
+}
+
+.char-basic-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.char-name-display {
+    color: #ff6400;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.char-class-display {
+    color: #aaa;
+    font-size: 16px;
+}
+
+/* 统计部分横向布局 */
+.char-stats-section,
+.combat-stats-section,
+.income-stats-section {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat-group {
+    flex: 1;
+    min-width: 120px;
+    background: rgba(50, 50, 50, 0.5);
+    border-radius: 8px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+}
+
+.stat-group:hover {
+    background: rgba(70, 70, 70, 0.6);
+    transform: translateY(-2px);
+}
+
+.stat-title {
+    color: #888;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.stat-value-large {
+    color: #ffd700;
+    font-size: 18px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* 独立页面布局 */
+.inventory-container,
+.skills-container,
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inventory-container .panel,
+.skills-container .panel,
+.map-container .panel {
+    width: 100%;
+    max-width: 800px;
+}
+
+.map-content {
+    padding: 40px;
+    text-align: center;
+    color: #888;
+}
+
+.map-content p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.left-sidebar,
+.right-sidebar {
+    max-height: calc(100vh - 80px);
+}
+
+/* 角色面板 */
+.character-stats {
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.exp-bar {
+    position: relative;
+    height: 20px;
+    background: rgba(50, 50, 50, 0.8);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.exp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    transition: width 0.3s ease;
+}
+
+.exp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* 战斗统计面板 */
+.combat-stats .combat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(50, 50, 50, 0.5);
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.info-row:hover {
+    background: rgba(70, 70, 70, 0.6);
+}
+
+.info-row span:first-child {
+    color: #aaa;
+}
+
+.info-row span:last-child {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+/* 战斗区域优化 */
+.battle-area {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    flex: 1;
+    min-height: 50;
+    height: 100;
+}
+
+/* 战斗动画区域 */
+.battle-animation-area {
+    flex: 1;
+    position: relative;
+    min-height: 10px;
+	max-height: 200px;
+}
+
+.battle-scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 60px; /* 为敌人信息留出空间 */
+}
+
+/* 战斗详情区域 */
+.battle-details-area {
+    flex: 1;
+    min-height: 100px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+.battle-log-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.battle-log-container h3 {
+    color: #ff6400;
+    font-size: 16px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #444;
+}
+
+/* 面板样式 */
+.panel {
+    background: rgba(30, 30, 30, 0.95);
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.panel h3 {
+    color: #ff6400;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #444;
+}
+
+/* 左侧面板 */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: rgba(50, 50, 50, 0.5);
+    border-radius: 4px;
+}
+
+.stat-label {
+    color: #888;
+    font-size: 14px;
+}
+
+.stat-value {
+    color: #ff6400;
+    font-weight: bold;
+}
+
+/* 技能列表 */
+.skill-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.skill-item {
+    padding: 10px;
+    margin-bottom: 5px;
+    background: rgba(50, 50, 50, 0.5);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+    background: rgba(70, 70, 70, 0.7);
+}
+
+.skill-name {
+    color: #ff6400;
+    font-weight: bold;
+}
+
+.skill-level {
+    color: #888;
+    font-size: 12px;
+    margin-left: 10px;
+}
+
+/* 战斗区域 */
+.battle-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.battle-scene {
+    flex: 1;
+    background: rgba(20, 20, 20, 0.95);
+    border: 2px solid #444;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+.battle-background {
+    position: absolute;
+    top: -5px;
+    left: -5%;
+    right: -5%;
+    bottom: -5px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+    opacity: 0.3;
+    border-radius: 8px;
+    z-index: -1;
+}
+
+/* 战斗实体容器 */
+.battle-entities {
+    position: relative;
+    height: 150px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+}
+
+/* 角色精灵 */
+.character-sprite {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+.character-sprite.attacking {
+    animation: characterAttack 0.3s ease;
+}
+
+@keyframes characterAttack {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(20px); }
+}
+
+.character-body {
+    position: absolute;
+    bottom: 0;
+    width: 60px;
+    height: 80px;
+    background: linear-gradient(135deg, #666 0%, #444 50%, #333 100%);
+    border-radius: 10px 10px 5px 5px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+.character-body::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: #ff6400;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff6400;
+}
+
+.character-weapon {
+    position: absolute;
+    right: -20px;
+    top: 30px;
+    width: 40px;
+    height: 6px;
+    background: linear-gradient(90deg, #888 0%, #aaa 50%, #888 100%);
+    border-radius: 3px;
+    transform-origin: left center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* 敌人精灵 */
+.enemy-sprite {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.enemy-sprite.hit {
+    animation: enemyHit 0.3s ease;
+}
+
+@keyframes enemyHit {
+    0%, 100% {
+        transform: translateX(0);
+        filter: brightness(1);
+    }
+    25% {
+        transform: translateX(-10px);
+        filter: brightness(1.5);
+    }
+    75% {
+        transform: translateX(10px);
+        filter: brightness(1.5);
+    }
+}
+
+.enemy-sprite.dying {
+    animation: enemyDie 0.5s ease forwards;
+}
+
+@keyframes enemyDie {
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2) rotate(10deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.enemy-body {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #8B0000 0%, #550000 100%);
+    border-radius: 50%;
+    box-shadow: 0 5px 20px rgba(139,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.enemy-body::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    width: 10px;
+    height: 10px;
+    background: #ff0000;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+.enemy-body::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: 10px;
+    width: 10px;
+    height: 10px;
+    background: #ff0000;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+/* 伤害数字 */
+.damage-numbers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.damage-number {
+    position: absolute;
+    font-weight: bold;
+    font-size: 24px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+    animation: damageFloat 1s ease forwards;
+    pointer-events: none;
+}
+
+.damage-number.normal {
+    color: #ffff00;
+}
+
+.damage-number.crit {
+    color: #ff0000;
+    font-size: 32px;
+}
+
+.damage-number.miss {
+    color: #888;
+    font-size: 18px;
+}
+
+@keyframes damageFloat {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-30px) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-60px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+/* 物品掉落效果 */
+.loot-effects {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 101;
+}
+
+.loot-item {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #ffd700;
+    border-radius: 8px;
+    font-size: 28px;
+    animation: lootDrop 2s ease forwards;
+    pointer-events: none;
+    text-shadow: 0 0 10px currentColor;
+}
+
+.loot-item.gem {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.loot-item.rune {
+    border-color: #4ecdc4;
+    color: #4ecdc4;
+}
+
+.loot-item.armor {
+    border-color: #95a5a6;
+    color: #95a5a6;
+}
+
+.loot-item.weapon {
+    border-color: #f39c12;
+    color: #f39c12;
+}
+
+.loot-text {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    animation: lootTextFade 2s ease forwards;
+}
+
+@keyframes lootDrop {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        transform: translateY(0) rotate(180deg);
+        opacity: 1;
+    }
+    40% {
+        transform: translateY(-10px) rotate(360deg);
+        opacity: 1;
+    }
+    60% {
+        transform: translateY(0) rotate(540deg);
+        opacity: 1;
+    }
+    80% {
+        transform: translateY(-20px) rotate(720deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-30px) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+@keyframes lootTextFade {
+    0%, 60% {
+        opacity: 0;
+    }
+    70% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+
+
+.battle-log {
+    flex: 1;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    scrollbar-width: thin;
+    scrollbar-color: #444 #222;
+}
+
+.battle-log::-webkit-scrollbar {
+    width: 8px;
+}
+
+.battle-log::-webkit-scrollbar-track {
+    background: #222;
+}
+
+.battle-log::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.battle-log .log-entry {
+    margin-bottom: 5px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    animation: slideInFromLeft 0.3s ease;
+    word-wrap: break-word;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.battle-log .log-entry.damage {
+    color: #ffaa00;
+    background: rgba(255, 170, 0, 0.1);
+}
+
+.battle-log .log-entry.miss {
+    color: #888;
+    font-style: italic;
+}
+
+.battle-log .log-entry.crit {
+    color: #ff0000;
+    font-weight: bold;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.battle-log .log-entry.levelup {
+    color: #00ff00;
+    font-weight: bold;
+    background: rgba(0, 255, 0, 0.1);
+    font-size: 16px;
+}
+
+.battle-log .log-entry.loot {
+    color: #00ffff;
+    background: rgba(0, 255, 255, 0.1);
+}
+
+.battle-log .log-entry.combo {
+    color: #ff00ff;
+    font-weight: bold;
+    background: rgba(255, 0, 255, 0.1);
+}
+
+.enemy-info {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    min-width: 150px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #ff0000;
+    border-radius: 8px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+.enemy-name {
+    color: #ff6b6b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.enemy-hp-bar {
+    width: 100%;
+    height: 16px;
+    background: rgba(50, 50, 50, 0.8);
+    border: 1px solid #444;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.enemy-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8B0000, #DC143C, #FF0000);
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.enemy-hp-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: hpShine 2s linear infinite;
+}
+
+@keyframes hpShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.enemy-hp-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    pointer-events: none;
+}
+
+/* 低血量警告 */
+.enemy-hp-bar.low-hp .enemy-hp-fill {
+    background: linear-gradient(90deg, #8B0000, #FF4500, #FF0000);
+    animation: lowHpPulse 1s ease-in-out infinite;
+}
+
+@keyframes lowHpPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.low-hp .enemy-hp-text {
+    color: #ffff00;
+    animation: lowHpBlink 0.5s ease-in-out infinite;
+}
+
+@keyframes lowHpBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.battle-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background: rgba(30, 30, 30, 0.95);
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.stat-group {
+    text-align: center;
+}
+
+.stat-group label {
+    display: block;
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.stat-group span {
+    display: block;
+    color: #ff6400;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 右侧面板 */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.equipment-panel {
+    flex: 0 0 auto;
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+/* 装备水平布局 */
+.equipment-grid-horizontal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.equipment-grid-horizontal .equip-slot {
+    width: 80px;
+    height: 80px;
+    aspect-ratio: unset;
+}
+
+.equip-slot {
+    aspect-ratio: 1;
+    background: rgba(50, 50, 50, 0.5);
+    border: 2px solid #444;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.equip-slot:hover {
+    border-color: #666;
+    background: rgba(70, 70, 70, 0.7);
+}
+
+.equip-slot.equipped {
+    border-color: #ff6400;
+    background: rgba(100, 40, 0, 0.3);
+}
+
+.slot-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(100, 100, 100, 0.3);
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+.slot-name {
+    color: #888;
+    font-size: 12px;
+}
+
+/* 背包面板 */
+.inventory-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.inventory-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab-btn {
+    padding: 8px 15px;
+    background: rgba(50, 50, 50, 0.5);
+    border: 1px solid #444;
+    border-radius: 4px;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: rgba(100, 40, 0, 0.3);
+    border-color: #ff6400;
+    color: #fff;
+}
+
+.tab-btn:hover {
+    background: rgba(70, 70, 70, 0.7);
+}
+
+.inventory-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    overflow-y: auto;
+}
+
+.inventory-slot {
+    aspect-ratio: 1;
+    background: rgba(50, 50, 50, 0.5);
+    border: 1px solid #444;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.inventory-slot:hover {
+    border-color: #666;
+    background: rgba(70, 70, 70, 0.7);
+}
+
+.inventory-slot.has-item {
+    border-color: #888;
+}
+
+.item-icon {
+    width: 80%;
+    height: 80%;
+    background: rgba(100, 100, 100, 0.3);
+    border-radius: 4px;
+}
+
+.item-count {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    font-size: 10px;
+    padding: 1px 3px;
+    border-radius: 2px;
+}
+
+/* 收益面板 */
+.income-panel {
+    flex: 0 0 auto;
+}
+
+.income-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.income-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background: rgba(50, 50, 50, 0.5);
+    border-radius: 4px;
+}
+
+.income-label {
+    color: #888;
+    font-size: 14px;
+}
+
+.income-value {
+    color: #44ff44;
+    font-weight: bold;
+}
+
+/* 弹窗样式 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: rgba(30, 30, 30, 0.98);
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 0;
+    min-width: 400px;
+    box-shadow: 0 0 30px rgba(255, 100, 0, 0.3);
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    color: #ff6400;
+    font-size: 24px;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: #fff;
+}
+
+.modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 物品提示框 */
+.tooltip {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    background: rgba(20, 20, 20, 0.98);
+    border: 2px solid #ff6400;
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 250px;
+    box-shadow: 0 0 20px rgba(255, 100, 0, 0.5);
+}
+
+.tooltip.show {
+    display: block;
+}
+
+.tooltip-content {
+    color: #fff;
+    line-height: 1.5;
+}
+
+.item-name {
+    color: #ff6400;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.item-type {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.item-props {
+    margin-top: 10px;
+}
+
+.item-prop {
+    color: #aaa;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* 按钮变体 */
+.btn.danger {
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+    color: #fff;
+}
+
+.btn.danger:hover {
+    background: linear-gradient(135deg, #cc0000 0%, #ff4444 100%);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .login-box {
+        width: 90%;
+        padding: 30px;
+    }
+
+    .login-box h1 {
+        font-size: 36px;
+    }
+
+    .character-box, .create-box {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .class-selection {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .character-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    /* 游戏主界面响应式 */
+    .game-main {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .left-panel, .right-panel {
+        display: none;
+    }
+
+    .battle-area {
+        height: 100%;
+    }
+
+    .battle-stats {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .game-header {
+        padding: 0 10px;
+    }
+
+    .char-name {
+        font-size: 16px;
+    }
+
+    .char-level, .char-class {
+        font-size: 14px;
+    }
+}

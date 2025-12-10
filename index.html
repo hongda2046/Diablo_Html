@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暗黑破坏神2 - 网页版</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <!-- <link rel="icon" href="src/images/favicon.ico" type="image/x-icon"> -->
+</head>
+<body>
+    <div id="app">
+        <!-- 游戏容器 -->
+        <div id="game-container">
+            <!-- 登录界面 -->
+            <div id="login-screen" class="screen active">
+                <div class="login-box">
+                    <h1>暗黑破坏神2</h1>
+                    <h2>网页版</h2>
+
+                    <div class="login-form">
+                        <div class="form-group">
+                            <label for="username">账号：</label>
+                            <input type="text" id="username" placeholder="请输入账号" maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">密码：</label>
+                            <input type="password" id="password" placeholder="请输入密码" maxlength="20">
+                        </div>
+                        <div class="button-group">
+                            <button id="login-btn" class="btn primary">登录</button>
+                            <button id="register-btn" class="btn secondary">注册</button>
+                        </div>
+                        <div id="login-error" class="error-message"></div>
+                    </div>
+
+                    <div class="register-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="reg-username">账号：</label>
+                            <input type="text" id="reg-username" placeholder="请输入账号" maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">密码：</label>
+                            <input type="password" id="reg-password" placeholder="请输入密码" maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-confirm">确认密码：</label>
+                            <input type="password" id="reg-confirm" placeholder="请再次输入密码" maxlength="20">
+                        </div>
+                        <div class="button-group">
+                            <button id="reg-confirm-btn" class="btn primary">确认注册</button>
+                            <button id="reg-cancel-btn" class="btn secondary">取消</button>
+                        </div>
+                        <div id="register-error" class="error-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 角色选择界面 -->
+            <div id="character-select" class="screen">
+                <div class="character-box">
+                    <h2>选择角色</h2>
+
+                    <div id="character-list" class="character-grid">
+                        <!-- 角色列表将通过JavaScript动态生成 -->
+                    </div>
+
+                    <div class="button-group">
+                        <button id="create-character-btn" class="btn primary">创建新角色</button>
+                        <button id="logout-btn" class="btn secondary">退出登录</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 角色创建界面 -->
+            <div id="character-create" class="screen">
+                <div class="create-box">
+                    <h2>创建角色</h2>
+
+                    <div class="create-form">
+                        <div class="form-group">
+                            <label for="char-name">角色名称：</label>
+                            <input type="text" id="char-name" placeholder="请输入角色名称" maxlength="12">
+                        </div>
+                        <div class="form-group">
+                            <label>选择职业：</label>
+                            <div class="class-selection">
+                                <div class="class-card" data-class="amazon">
+                                    <div class="class-icon amazon"></div>
+                                    <h3>亚马逊</h3>
+                                    <p>擅长远程攻击的丛林战士</p>
+                                </div>
+                                <div class="class-card" data-class="assassin">
+                                    <div class="class-icon assassin"></div>
+                                    <h3>刺客</h3>
+                                    <p>精通暗杀技巧的武术家</p>
+                                </div>
+                                <div class="class-card" data-class="barbarian">
+                                    <div class="class-icon barbarian"></div>
+                                    <h3>野蛮人</h3>
+                                    <p>来自北方的强悍战士</p>
+                                </div>
+                                <div class="class-card" data-class="necromancer">
+                                    <div class="class-icon necromancer"></div>
+                                    <h3>死灵法师</h3>
+                                    <p>掌控死亡之力的法师</p>
+                                </div>
+                                <div class="class-card" data-class="paladin">
+                                    <div class="class-icon paladin"></div>
+                                    <h3>圣骑士</h3>
+                                    <p>信仰坚定的圣战士</p>
+                                </div>
+                                <div class="class-card" data-class="sorceress">
+                                    <div class="class-icon sorceress"></div>
+                                    <h3>女巫</h3>
+                                    <p>掌握元素魔法的法师</p>
+                                </div>
+                                <div class="class-card" data-class="druid">
+                                    <div class="class-icon druid"></div>
+                                    <h3>德鲁伊</h3>
+                                    <p>与自然为伴的变形者</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button id="create-char-confirm-btn" class="btn primary" disabled>创建角色</button>
+                            <button id="create-char-cancel-btn" class="btn secondary">返回</button>
+                        </div>
+                        <div id="create-error" class="error-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏主界面 -->
+            <div id="game-screen" class="screen">
+                <!-- 左侧菜单栏 -->
+                <div class="left-menu" id="left-menu">
+                    <!-- 菜单收缩按钮 -->
+                    <div class="menu-toggle" id="menu-toggle">
+                        <span class="toggle-icon">◀</span>
+                    </div>
+
+                    <!-- 角色信息 -->
+                    <div class="menu-character-info">
+                        <div class="menu-char-avatar">
+                            <span id="menu-char-icon">⚔</span>
+                        </div>
+                        <div class="menu-char-details">
+                            <span id="menu-char-name" class="menu-char-name"></span>
+                            <span id="menu-char-level" class="menu-char-level"></span>
+                        </div>
+                    </div>
+
+                    <!-- 菜单项列表 -->
+                    <nav class="menu-nav">
+                        <div class="menu-item active" data-page="home">
+                            <div class="menu-icon">🏠</div>
+                            <span class="menu-text">首页</span>
+                        </div>
+                        <div class="menu-item" data-page="inventory">
+                            <div class="menu-icon">🎒</div>
+                            <span class="menu-text">背包</span>
+                        </div>
+                        <div class="menu-item" data-page="skills">
+                            <div class="menu-icon">✨</div>
+                            <span class="menu-text">技能</span>
+                        </div>
+                        <div class="menu-item" data-page="map">
+                            <div class="menu-icon">🗺</div>
+                            <span class="menu-text">地图</span>
+                        </div>
+                    </nav>
+
+                    <!-- 底部设置按钮 -->
+                    <div class="menu-footer">
+                        <div class="menu-item" id="settings-menu-btn">
+                            <div class="menu-icon">⚙</div>
+                            <span class="menu-text">设置</span>
+                        </div>
+                        <div class="menu-item" id="logout-menu-btn">
+                            <div class="menu-icon">🚪</div>
+                            <span class="menu-text">退出</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主游戏容器 -->
+                <div class="game-container">
+                    <!-- 首页内容 -->
+                    <div id="home-page" class="game-page active">
+                        <!-- 角色容器 -->
+                        <div class="character-container">
+                            <!-- 角色信息 -->
+                            <div class="char-info-section">
+                                <div class="char-avatar-section">
+                                    <div class="char-avatar-large">
+                                        <span id="char-avatar-icon">⚔</span>
+                                    </div>
+                                    <div class="char-basic-info">
+                                        <span id="char-name-display" class="char-name-display"></span>
+                                        <span id="char-class-display" class="char-class-display"></span>
+                                        <div class="exp-bar">
+                                            <div class="exp-fill" style="width: 0%"></div>
+                                            <span class="exp-text">0/100</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 角色属性 -->
+                            <div class="char-stats-section">
+                                <div class="stat-group">
+                                    <span class="stat-title">力量</span>
+                                    <span id="stat-str" class="stat-value-large"></span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">敏捷</span>
+                                    <span id="stat-dex" class="stat-value-large"></span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">体力</span>
+                                    <span id="stat-vit" class="stat-value-large"></span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">能量</span>
+                                    <span id="stat-ene" class="stat-value-large"></span>
+                                </div>
+                            </div>
+
+                            <!-- 战斗统计 -->
+                            <div class="combat-stats-section">
+                                <div class="stat-group">
+                                    <span class="stat-title">攻击力</span>
+                                    <span id="atk-power" class="stat-value-large">0-0</span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">防御力</span>
+                                    <span id="def-power" class="stat-value-large">0</span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">每秒伤害</span>
+                                    <span id="dps" class="stat-value-large">0</span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">连击数</span>
+                                    <span id="combo-display" class="stat-value-large">0</span>
+                                </div>
+                            </div>
+
+                            <!-- 收益统计 -->
+                            <div class="income-stats-section">
+                                <div class="stat-group">
+                                    <span class="stat-title">经验/秒</span>
+                                    <span id="exp-per-sec" class="stat-value-large">0</span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">金币/秒</span>
+                                    <span id="gold-per-sec" class="stat-value-large">0</span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">总经验</span>
+                                    <span id="total-exp" class="stat-value-large">0</span>
+                                </div>
+                                <div class="stat-group">
+                                    <span class="stat-title">总金币</span>
+                                    <span id="total-gold" class="stat-value-large">100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 战斗区域 -->
+                        <div class="battle-area">
+                            <!-- 战斗动画区域 -->
+                            <div class="battle-animation-area">
+                                <div class="battle-scene">
+                                    <div class="battle-background"></div>
+
+                                    <!-- 角色和敌人容器 -->
+                                    <div class="battle-entities">
+                                        <div id="character-sprite" class="character-sprite">
+                                            <div class="character-body"></div>
+                                            <div class="character-weapon"></div>
+                                        </div>
+                                        <div id="enemy-sprite" class="enemy-sprite">
+											<!-- 敌人信息 -->
+											<!--<div id="enemy-info" class="enemy-info">-->
+												<div class="enemy-name"></div>
+												<div class="enemy-hp-bar">
+													<div class="enemy-hp-fill"></div>
+													<span class="enemy-hp-text">100/100</span>
+												</div>
+												<br>
+											<!--</div>-->
+                                            <div class="enemy-body"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 伤害数字容器 -->
+                                    <div id="damage-numbers" class="damage-numbers"></div>
+
+                                    <!-- 物品掉落效果容器 -->
+                                    <div id="loot-effects" class="loot-effects"></div>
+                                </div>
+                              </div>
+
+                            <!-- 战斗详情区域 -->
+                            <div class="battle-details-area">
+                                <div class="battle-log-container">
+                                    <h3>战斗记录</h3>
+                                    <div id="battle-log" class="battle-log"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 背包页面 -->
+                    <div id="inventory-page" class="game-page">
+                        <div class="inventory-container">
+                            <!-- 装备部分 -->
+                            <div class="panel equipment-panel">
+                                <h3>装备</h3>
+                                <div class="equipment-grid-horizontal">
+                                    <div class="equip-slot" data-slot="head">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">头部</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="neck">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">项链</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="body">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">身体</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="weapon">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">武器</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="shield">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">盾牌</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="hands">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">手套</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="ring1">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">戒指1</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="ring2">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">戒指2</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="belt">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">腰带</span>
+                                    </div>
+                                    <div class="equip-slot" data-slot="boots">
+                                        <div class="slot-icon"></div>
+                                        <span class="slot-name">靴子</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 背包部分 -->
+                            <div class="panel inventory-panel">
+                                <h3>背包</h3>
+                                <div class="inventory-tabs">
+                                    <button class="tab-btn active" data-tab="items">物品</button>
+                                    <button class="tab-btn" data-tab="gems">宝石</button>
+                                    <button class="tab-btn" data-tab="runes">符文</button>
+                                </div>
+                                <div id="inventory-grid" class="inventory-grid">
+                                    <!-- 背包格子将通过JavaScript生成 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 技能页面 -->
+                    <div id="skills-page" class="game-page">
+                        <div class="skills-container">
+                            <div class="panel skills-panel">
+                                <h3>技能</h3>
+                                <div id="skill-list" class="skill-list">
+                                    <!-- 技能列表将通过JavaScript生成 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 地图页面 -->
+                    <div id="map-page" class="game-page">
+                        <div class="map-container">
+                            <div class="panel map-panel">
+                                <h3>世界地图</h3>
+                                <div class="map-content">
+                                    <p>地图功能开发中...</p>
+                                    <p>即将开放更多区域和关卡！</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 游戏菜单 -->
+            <div id="game-menu" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>游戏菜单</h2>
+                        <button id="close-menu-btn" class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <button id="save-game-btn" class="btn primary">保存游戏</button>
+                        <button id="settings-btn" class="btn secondary">设置</button>
+                        <button id="back-to-char-btn" class="btn secondary">返回角色选择</button>
+                        <button id="logout-game-btn" class="btn danger">退出登录</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 物品详情弹窗 -->
+            <div id="item-tooltip" class="tooltip">
+                <div class="tooltip-content">
+                    <!-- 物品详情将通过JavaScript生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="loading">
+        <div class="loading-spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- JavaScript文件 -->
+    <script src="src/js/database.js"></script>
+    <script src="src/js/auth.js"></script>
+    <script src="src/js/character.js"></script>
+    <script src="src/js/battle.js"></script>
+    <script src="src/js/game.js"></script>
+    <script src="src/js/menu.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+</html>

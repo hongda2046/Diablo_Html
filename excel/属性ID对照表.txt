@@ -1,0 +1,151 @@
+游戏属性ID对照表
+
+【基础属性】
+ATTR_STR - 力量
+ATTR_DEX - 敏捷
+ATTR_VIT - 体力
+ATTR_ENE - 能量
+ATTR_HP - 生命值
+ATTR_MP - 法力值
+
+【防御属性】
+ATTR_DEF - 防御力
+ATTR_BLOCK - 格挡率 (百分比)
+ATTR_EVADE - 闪避率 (百分比)
+ATTR_DR - 物理伤害减免 (百分比)
+ATTR_MDR - 魔法伤害减免 (百分比)
+ATTR_FHR - 快速打击恢复
+ATTR_FCR - 快速施法速度
+
+【攻击属性】
+ATTR_IAS - 攻击速度
+ATTR_FRW - 跑步速度
+ATTR_AR - 攻击准确率
+ATTR_MIN_DMG - 最小伤害
+ATTR_MAX_DMG - 最大伤害
+ATTR_ED - 增强伤害 (百分比)
+ATTR_CRIT - 致命打击 (百分比)
+ATTR_DS - 双倍打击 (百分比)
+ATTR_LIFE_STEAL - 生命偷取 (百分比)
+ATTR_MANA_STEAL - 法力偷取 (百分比)
+ATTR_CB - 压碎性打击 (百分比)
+ATTR_OW - 开放伤口 (百分比)
+
+【元素抗性】
+ATTR_FR - 火焰抗性
+ATTR_FR_PCT - 火焰抗性百分比
+ATTR_CR - 冰冷抗性
+ATTR_CR_PCT - 冰冷抗性百分比
+ATTR_LR - 闪电抗性
+ATTR_LR_PCT - 闪电抗性百分比
+ATTR_PR - 毒素抗性
+ATTR_PR_PCT - 毒素抗性百分比
+ATTR_MR - 魔法抗性
+ATTR_MR_PCT - 魔法抗性百分比
+
+【元素伤害】
+ATTR_FDMG - 火焰伤害
+ATTR_CDMG - 冰冷伤害
+ATTR_LDMG - 闪电伤害
+ATTR_PDMG - 毒素伤害
+ATTR_MDMG - 魔法伤害
+
+【技能属性】
+ATTR_ADD_ALL_SKILLS - 所有技能
+ATTR_ADD_CLASS_SKILLS - 职业技能
+ATTR_ADD_TREE_SKILLS - 技能树技能
+ATTR_ADD_SINGLE_SKILL - 单个技能
+ATTR_SKILL_LEVEL_PCT - 技能等级百分比
+
+【特殊属性】
+ATTR_MF - 魔法物品出现率 (百分比)
+ATTR_GF - 额外金币获取 (百分比)
+ATTR_FIND_GEMS - 寻找宝石 (百分比)
+ATTR_FIND_POTIONS - 寻找药水 (百分比)
+ATTR_KILL_ELITE - 精英杀手 (百分比)
+ATTR_KILL_BOSS - BOSS杀手 (百分比)
+ATTR_KILL_DEMON - 恶魔杀手 (百分比)
+ATTR_KILL_UNDEAD - 不死杀手 (百分比)
+ATTR_KILL_BEAST - 野兽杀手 (百分比)
+ATTR_IGNORE_DEF - 忽略防御 (百分比)
+ATTR_IGNORE_TARGET_DEF - 完全忽略防御
+ATTR_PIERCE - 穿透 (百分比)
+ATTR_PIERCE_COUNT - 穿透数量
+
+【特殊效果】
+ATTR_BONUS_VS_BEAST - 对野兽伤害 (百分比)
+ATTR_BONUS_VS_DEMON - 对恶魔伤害 (百分比)
+ATTR_BONUS_VS_UNDEAD - 对不死伤害 (百分比)
+ATTR_CANNOT_BE_FROZEN - 无法冰冻
+ATTR_HALF_FREEZE - 冰冻时间减半
+ATTR_DMG_TO_MANA - 伤害转化为法力 (百分比)
+ATTR_REANIMATE - 复活怪物
+
+【状态攻击】
+ATTR_CHARM_CURSE - 诅咒攻击 (百分比)
+ATTR_CHARM_FEAR - 恐惧攻击 (百分比)
+ATTR_CHARM_BLIND - 致盲攻击 (百分比)
+ATTR_CHARM_CONFUSE - 混乱攻击 (百分比)
+
+【施法触发】
+ATTR_CAST_ON_ATTACK - 攻击施法 (百分比)
+ATTR_CAST_ON_KILL - 击杀施法 (百分比)
+ATTR_CAST_ON_DEATH - 死亡施法 (百分比)
+ATTR_CAST_ON_STRUCK - 被击施法 (百分比)
+ATTR_CAST_ON_LEVELUP - 升级施法
+
+【光环属性】
+ATTR_AURA_TYPE - 光环类型
+ATTR_AURA_LEVEL - 光环等级
+ATTR_AURA_RANGE - 光环范围
+
+【成长属性】
+ATTR_EXP_BONUS - 经验值加成 (百分比)
+ATTR_GOLD_BONUS - 金币加成 (百分比)
+
+【维护属性】
+ATTR_REPAIR_RATE - 自动修复
+ATTR_RECHARGE_RATE - 自动充能
+
+【交易属性】
+ATTR_REDUCE_PRICE - 价格折扣 (百分比)
+ATTR_INCREASE_SELL - 出售加成 (百分比)
+
+【存储属性】
+ATTR_STASH_GOLD - 仓库金币上限
+ATTR_STASH_SIZE - 仓库大小
+
+【限制属性】
+ATTR_LEVEL_REQ - 等级需求
+ATTR_STR_REQ - 力量需求
+ATTR_DEX_REQ - 敏捷需求
+ATTR_CLASS_RESTRICT - 职业限制
+
+【装备特性】
+ATTR_INDESTRUCTIBLE - 无法破坏
+ATTR_ETHEREAL - 无形
+ATTR_SOCKET_COUNT - 孔洞数量
+
+【加成属性】
+ATTR_GEM_BONUS - 宝石加成 (百分比)
+ATTR_RUNE_BONUS - 符文加成 (百分比)
+ATTR_SET_BONUS - 套装加成 (百分比)
+ATTR_UNIQUE_BONUS - 暗金加成 (百分比)
+ATTR_MAGIC_BONUS - 魔法加成 (百分比)
+ATTR_RARE_BONUS - 稀有加成 (百分比)
+ATTR_WHITE_BONUS - 普通加成 (百分比)
+
+【属性值说明】
+- 非百分比属性：直接累加数值
+- 百分比属性：按百分比提升基础值
+- 标记为0/1的属性：布尔值（开启/关闭）
+- 光环类型：对应光环系统ID
+- 职业限制：对应职业ID
+- 套装效果：对应套装ID
+
+【使用规则】
+1. 所有属性使用时必须引用对应的ID
+2. 百分比属性在战斗公式中单独计算
+3. 限制属性在装备前检查
+4. 光环属性影响范围内的友军
+5. 特殊效果在特定条件下触发

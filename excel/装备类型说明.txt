@@ -1,0 +1,157 @@
+装备类型分类说明
+
+【武器类】
+1. 剑类 (Swords)
+   - 长剑 (Long Sword)
+   - 短剑 (Short Sword)
+   - 巨剑 (Great Sword)
+   - 水晶剑 (Crystal Sword)
+   - 爪刃 (Blade)
+
+2. 锤类 (Hammers/Maces)
+   - 战锤 (War Hammer)
+   - 钉头锤 (Mace)
+   - 权杖 (Scepter)
+   - 狼头棒 (Maul)
+   - 木棒 (Club)
+
+3. 长柄武器 (Polearms)
+   - 长矛 (Spear)
+   - 战戟 (Halberd)
+   - 三叉戟 (Trident)
+   - 长柄武器 (Polearm)
+
+4. 弓类 (Bows)
+   - 长弓 (Long Bow)
+   - 短弓 (Short Bow)
+   - 十字弓 (Crossbow)
+   - 九头蛇弓 (Hydra Bow)
+   - 战弓 (War Bow)
+
+5. 爪类 (Claws/Katars)
+   - 利爪 (Claw)
+   - 拳套 (Fist Weapon)
+   - 铁爪 (Talon)
+
+6. 匕首类 (Daggers)
+   - 匕首 (Dagger)
+   - 弯刀 (Scimitar)
+   - 掷刀 (Throwing Knife)
+
+7. 法杖类 (Staves/Wands)
+   - 法杖 (Staff)
+   - 短杖 (Short Staff)
+   - 魔杖 (Wand)
+   - 解谜杖 (Yari Wand)
+
+8. 投掷武器 (Throwing Weapons)
+   - 标枪 (Javelin)
+   - 回旋镖 (Throwing Axe)
+   - 飞刀 (Throwing Knife)
+
+【防具类】
+1. 头盔 (Helmets)
+   - 头盔 (Helm)
+   - 冠冕 (Circlet)
+   - 面具 (Mask)
+   - 头环 (Tiara)
+
+2. 胸甲 (Armor)
+   - 轻甲 (Light Armor)
+   - 重甲 (Heavy Armor)
+   - 铠甲 (Plate Mail)
+   - 圣甲虫板甲 (Chaos Armor)
+
+3. 盾牌 (Shields)
+   - 小盾 (Small Shield)
+   - 大盾 (Large Shield)
+   - 塔盾 (Tower Shield)
+   - 圣盾 (Paladin Shield)
+
+4. 手套 (Gloves)
+   - 轻手套 (Light Gauntlets)
+   - 重手套 (Heavy Gauntlets)
+   - 魔法手套 (Magic Gloves)
+
+5. 靴子 (Boots)
+   - 轻靴 (Light Boots)
+   - 战靴 (War Boots)
+   - 重靴 (Heavy Boots)
+
+6. 腰带 (Belts)
+   - 腰带 (Belt)
+   - 绷带 (Sash)
+   - 狮腰带 (Mithril Coil)
+
+【首饰类】
+1. 戒指 (Rings)
+   - 普通戒指
+   - 魔法戒指
+   - 暗金戒指
+
+2. 项链 (Amulets)
+   - 普通项链
+   - 魔法项链
+   - 暗金项链
+
+3. 护身符 (Charms)
+   - 小型护身符 (Small Charm)
+   - 中型护身符 (Grand Charm)
+   - 大型护身符 (Large Charm)
+
+【符文与珠宝类】
+1. 符文 (Runes)
+   - El - Zod (33种)
+
+2. 宝石 (Gems)
+   - 钻石 (Diamond)
+   - 祖母绿 (Emerald)
+   - 黄玉 (Topaz)
+   - 红宝石 (Ruby)
+   - 蓝宝石 (Sapphire)
+   - 紫水晶 (Amethyst)
+   - 骷髅 (Skull)
+
+【品质等级】
+1. 白色 - 普通装备 (Normal)
+2. 灰色 - 套装部件 (Set Items)
+3. 蓝色 - 魔法装备 (Magic)
+4. 黄色 - 稀有装备 (Rare)
+5. 金色 - 暗金装备 (Unique)
+6. 绿色 - 套装 (Set)
+
+【属性词缀分类】
+攻击属性：
+- 增强伤害 (Enhanced Damage)
+- 攻击准确率 (Attack Rating)
+- 攻击速度 (Increased Attack Speed)
+- 致命攻击 (Critical Strike)
+- 双倍打击 (Double Strike)
+- 生命偷取 (Life Steal)
+- 法力偷取 (Mana Steal)
+
+防御属性：
+- 防御力 (Defense)
+- 格挡率 (Block Chance)
+- 伤害减少 (Damage Reduced)
+- 魔法伤害减少 (Magic Damage Reduced)
+- 物理伤害减免 (Physical Damage Reduction)
+
+元素属性：
+- 火焰伤害/抗性 (Fire Damage/Resistance)
+- 冰冷伤害/抗性 (Cold Damage/Resistance)
+- 闪电伤害/抗性 (Lightning Damage/Resistance)
+- 毒素伤害/抗性 (Poison Damage/Resistance)
+
+技能属性：
+- 技能等级提升 (Skill Levels)
+- 所有技能 (All Skills)
+- 特定职业技能 (Class Skill)
+
+特殊属性：
+- 无法冰冻 (Cannot Be Frozen)
+- 击中时施放 (Casts on Striking)
+- 死亡时施放 (Casts on Death)
+- 击杀时施放 (Casts on Kill)
+- 额外金币获取 (Extra Gold from Monsters)
+- 魔法物品出现率 (Magic Find)

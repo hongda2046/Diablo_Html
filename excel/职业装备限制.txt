@@ -1,0 +1,194 @@
+职业装备限制说明
+
+【亚马逊 Amazon】
+专属武器：
+- 矛 (Javelin/Spear)
+- 弓 (Bows)
+
+主要属性需求：
+- 敏捷 (Dexterity) 是主要属性
+- 力量 (Strength) 次要
+
+专属装备：
+- 天神之铠 (Immortal King) 部分部件
+- 暴风之眼 (Eye of the Wind) 系列弓
+- 巨寡妇制造者 (Widowmaker)
+- 鹰号角 (Windforce)
+
+【野蛮人 Barbarian】
+专属武器：
+- 所有剑类
+- 锤类
+- 长柄武器
+- 爪类
+
+主要属性需求：
+- 力量 (Strength) 是主要属性
+- 体力 (Vitality) 次要
+
+专属装备：
+- 布尔凯索的套装 (Bul-Kathos' Children)
+- 亚瑞特的脸 (Arreat's Face)
+- 残废者 (Cripplehold)
+- 都瑞尔的壳 (Durial's Shell)
+
+【圣骑士 Paladin】
+专属武器：
+- 剑类
+- 锤类 (Maces/Scepters)
+- 盾牌
+
+主要属性需求：
+- 力量 (Strength) 是主要属性
+- 敏捷 (Dexterity) 次要（用于格挡）
+
+专属装备：
+- 撒卡兰姆使者 (Herald of Zakarum)
+- 黑暗神使重铠 (Dark Force Spire)
+- 忠诚 (Fidelity) 盾牌
+- 正义之手 (Hand of Justice)
+
+【女巫 Sorceress】
+专属武器：
+- 法杖 (Staves)
+- 魔杖 (Wands)
+- 宝珠 (Orbs)
+
+主要属性需求：
+- 能量 (Energy) 是主要属性
+- 体力 (Vitality) 次要
+
+专属装备：
+- 塔拉夏的衣服 (Tal Rasha's Wrappings)
+- 眼球项链 (Eye of the Etlich)
+- 风暴之眼 (Occulus)
+- 蛇魔法师之皮 (Skin of the Vipermagi)
+
+【死灵法师 Necromancer】
+专属武器：
+- 法杖 (Staves)
+- 魔杖 (Wands)
+- 头骨 (Heads)
+- 匕首 (Daggers - 特色)
+
+主要属性需求：
+- 能量 (Energy) 是主要属性
+- 体力 (Vitality) 次要
+
+专属装备：
+- 暗金死亡深度 (Blackbog's Sharp)
+- 白骨之核 (Bonehew)
+- 死亡之深度 (Death's Depth)
+- Homunculus 头骨
+
+【刺客 Assassin】
+专属武器：
+- 爪类 (Claws/Katars)
+- 匕首类
+
+主要属性需求：
+- 敏捷 (Dexterity) 是主要属性
+- 力量 (Strength) 次要
+
+专属装备：
+- 娜塔亚的印记 (Natalya's Odium)
+- 巴特克的猛击 (Bartuc's Cut-Throat)
+- 雷霆之怒 (Shadow Killer)
+- Jade Tan Do 爪
+
+【德鲁伊 Druid】
+专属武器：
+- 锤类 (Maces)
+- 长柄武器
+- 法杖 (Staves)
+
+主要属性需求：
+- 力量 (Strength) 是主要属性
+- 体力 (Vitality) 次要
+
+专属装备：
+- Aldur's Watchtower 套装
+- 风暴召唤者 (Stormrider)
+- 天堂之光 (Heaven's Light)
+- Ribcracker 锤
+
+【通用装备 - 所有职业可用】
+以下装备没有职业限制：
+- 戒指 (Rings)
+- 项链 (Amulets)
+- 护身符 (Charms)
+- 宝石 (Gems)
+- 符文 (Runes)
+- 药水 (Potions)
+- 书卷 (Scrolls)
+
+【装备需求属性计算】
+1. 基础需求 (Base Requirements)
+   - 每件装备都有最低的力量和敏捷需求
+   - 需求值随物品等级和类型变化
+
+2. 等级需求 (Level Requirement)
+   - 普通装备：1-30级
+   - 魔法装备：5-50级
+   - 稀有装备：10-70级
+   - 暗金装备：15-90级
+   - 套装：10-80级
+
+3. 特殊需求
+   - 符文之语装备：根据最高符文等级
+   - 部分暗金装备：特定职业或属性要求
+
+【装备掉落等级说明】
+- 普通物品：1-30
+- 魔法物品：5-50
+- 稀有物品：10-70
+- 套装物品：10-80
+- 暗金物品：15-90
+
+【推荐职业出装】
+亚马逊：弓矛流
+- 武器：风之力 (Windforce) / 格里风之眼
+- 头盔：巨人髑髅 (Giant Skull)
+- 胸甲：刚毅 (Fortitude)
+- 手套：魔刹的手套 (Laying of Hands)
+
+野蛮人：双持流
+- 武器：死亡之深度 (Death's Cleaver) ×2
+- 头盔：亚瑞特的脸 (Arreat's Face)
+- 项链：大君之怒 (Highlord's Wrath)
+- 腰带：雷神的力量 (Thundergod's Vigor)
+
+圣骑士：祝福之锤流
+- 武器：精神剑 (Spirit Sword)
+- 盾牌：精神盾 (Spirit Shield)
+- 胸甲：谜团 (Enigma)
+- 头盔：谐色之盔 (Harlequin Crest)
+- 项链：马拉的万花筒 (Mara's Kaleidoscope)
+
+女法师：冰火电法
+- 武器：眼球 (Occulus)
+- 头盔：谐色之盔 (Harlequin Crest)
+- 项链：马拉的万花筒 (Mara's Kaleidoscope)
+- 胸甲：蛇魔法师之皮 (Skin of the Vipermagi)
+- 盾牌：精神盾 (Spirit Shield)
+
+死灵法师：召唤流
+- 武器：白骨之核 (Bonehew)
+- 头盔：谐色之盔 (Harlequin Crest)
+- 盾牌：精神盾 (Spirit Shield)
+- 胸甲：谜团 (Enigma)
+- 项链：马拉的万花筒 (Mara's Kaleidoscope)
+
+刺客：陷阱流
+- 武器：巴特克的猛击 (Bartuc's Cut-Throat) ×2
+- 头盔：谐色之盔 (Harlequin Crest)
+- 胸甲：刚毅 (Fortitude)
+- 手套：塔拉夏手套 (Tal Rasha's Heavy Bracers)
+- 腰带：雷神的力量 (Thundergod's Vigor)
+
+德鲁伊：元素风德
+- 武器：天堂之光 (Heaven's Light)
+- 头盔：谐色之盔 (Harlequin Crest)
+- 胸甲：谜团 (Enigma)
+- 盾牌：精神盾 (Spirit Shield)
+- 项链：马拉的万花筒 (Mara's Kaleidoscope)
